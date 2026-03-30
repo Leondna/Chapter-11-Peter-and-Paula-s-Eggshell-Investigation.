@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peter & Paula's Eggshell Investigation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Peter & Paula's Eggshell Investigation</h1>
+        <p class="subtitle">Open Lab Simulation: Compare rainwater from Jurong West and Punggol using a titration-style universal indicator test.</p>
+      </div>
+      <button id="resetBtn" class="secondary-btn">Reset Lab</button>
+    </header>
+
+    <main class="layout">
+      <section class="scene-panel">
+        <div class="story-strip">
+          <div class="character-card peter">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 120 150" role="img">
+                <circle cx="60" cy="34" r="23" fill="#ffd6b0"/>
+                <path d="M39 26 L46 10 L56 22 L67 8 L77 23 L84 14 L82 34 L39 34 Z" fill="#f1a31d"/>
+                <circle cx="50" cy="34" r="3" fill="#1a1a1a"/>
+                <circle cx="69" cy="34" r="3" fill="#1a1a1a"/>
+                <path d="M50 48 Q60 55 70 48" fill="none" stroke="#c05b2c" stroke-width="3" stroke-linecap="round"/>
+                <rect x="40" y="59" width="40" height="47" rx="10" fill="#d6453a"/>
+                <path d="M40 69 L26 91" stroke="#ffd6b0" stroke-width="10" stroke-linecap="round"/>
+                <path d="M80 69 L100 58" stroke="#ffd6b0" stroke-width="10" stroke-linecap="round"/>
+                <path d="M47 106 L42 136" stroke="#2b56b8" stroke-width="10" stroke-linecap="round"/>
+                <path d="M73 106 L78 136" stroke="#2b56b8" stroke-width="10" stroke-linecap="round"/>
+                <path d="M32 139 H53" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+                <path d="M68 139 H89" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Peter</h2>
+              <p>"Egg A from Jurong West cracked more easily. Could acid rain have weakened the shell?"</p>
+            </div>
+          </div>
+
+          <div class="character-card paula">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 120 150" role="img">
+                <circle cx="60" cy="34" r="23" fill="#d9a781"/>
+                <path d="M31 32 Q38 3 62 8 Q85 10 91 35 L92 53 Q74 40 61 53 Q44 38 28 52 Z" fill="#2a1d19"/>
+                <path d="M88 23 Q105 31 97 49" fill="none" stroke="#00a9c0" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="51" cy="36" r="3" fill="#1a1a1a"/>
+                <circle cx="68" cy="36" r="3" fill="#1a1a1a"/>
+                <path d="M49 48 Q60 53 71 48" fill="none" stroke="#8d4d31" stroke-width="3" stroke-linecap="round"/>
+                <rect x="41" y="59" width="38" height="48" rx="10" fill="#ec8ca0"/>
+                <path d="M43 71 H77" stroke="#bf586f" stroke-width="4"/>
+                <path d="M40 73 L25 94" stroke="#d9a781" stroke-width="10" stroke-linecap="round"/>
+                <path d="M80 73 L96 99" stroke="#d9a781" stroke-width="10" stroke-linecap="round"/>
+                <path d="M49 107 L44 136" stroke="#55c4b4" stroke-width="10" stroke-linecap="round"/>
+                <path d="M71 107 L76 136" stroke="#55c4b4" stroke-width="10" stroke-linecap="round"/>
+                <path d="M35 139 H53" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+                <path d="M67 139 H85" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Paula</h2>
+              <p>"Let us compare both samples fairly and watch the universal indicator colours change."</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-card notebook-card">
+          <div class="lab-header">
+            <div>
+              <h3>Instructions for the Online Simulation</h3>
+              <p class="muted">Use the simulation to compare both rainwater samples fairly.</p>
+            </div>
+          </div>
+
+          <ol class="procedure-list">
+            <li>Observe the starting colour and pH of Sample A and Sample B.</li>
+            <li>Click <strong>Add 1 drop</strong> or <strong>Add slowly ×5</strong> to add laundry detergent to a sample.</li>
+            <li>Watch the universal indicator colour change gradually as the pH increases.</li>
+            <li>Compare how many drops are added to each sample.</li>
+            <li>Stop when you have enough evidence to decide which rainwater sample was more acidic at the start.</li>
+            <li>Use <strong>Reset Lab</strong> to repeat the comparison.</li>
+          </ol>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-header">
+            <div>
+              <h3>Virtual Experiment</h3>
+              <p class="muted">Add laundry detergent drop by drop to each rainwater sample and compare the colour changes.</p>
+            </div>
+            <div class="legend">
+              <span><span class="swatch ph-low"></span>Acidic</span>
+              <span><span class="swatch ph-mid"></span>Neutral</span>
+              <span><span class="swatch ph-high"></span>Alkaline</span>
+            </div>
+          </div>
+
+          <div class="scale-panel">
+            <h4>Universal Indicator Colour Range</h4>
+            <div id="scale" class="scale"></div>
+          </div>
+
+          <div class="lab-grid">
+            <article class="station">
+              <div class="station-header">
+                <div>
+                  <h4>Sample A: Jurong West</h4>
+                  <p>Rainwater with universal indicator added.</p>
+                </div>
+                <div class="readout">
+                  <span>Current colour</span>
+                  <strong id="colour-jurong">Red</strong>
+                  
+                </div>
+              </div>
+
+              <div class="apparatus">
+                <div class="burette-column">
+                  <div class="label-pill">Laundry detergent</div>
+                  <div class="burette">
+                    <div id="burette-fill-jurong" class="liquid-fill"></div>
+                    <div id="drop-jurong" class="droplet"></div>
+                  </div>
+                  <button class="drop-btn" data-station="jurong">Add 1 drop</button>
+                  <button class="drop-btn slow-btn" data-station="jurong" data-burst="5">Add slowly ×5</button>
+                </div>
+
+                <div class="test-area">
+                  <div class="bench"></div>
+                  <div class="tube-rack"></div>
+                  <div class="test-tube">
+                    <div id="liquid-jurong" class="test-liquid"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="station">
+              <div class="station-header">
+                <div>
+                  <h4>Sample B: Punggol</h4>
+                  <p>Rainwater with universal indicator added.</p>
+                </div>
+                <div class="readout">
+                  <span>Current colour</span>
+                  <strong id="colour-punggol">Red</strong>
+                  
+                </div>
+              </div>
+
+              <div class="apparatus">
+                <div class="burette-column">
+                  <div class="label-pill">Laundry detergent</div>
+                  <div class="burette">
+                    <div id="burette-fill-punggol" class="liquid-fill"></div>
+                    <div id="drop-punggol" class="droplet"></div>
+                  </div>
+                  <button class="drop-btn" data-station="punggol">Add 1 drop</button>
+                  <button class="drop-btn slow-btn" data-station="punggol" data-burst="5">Add slowly ×5</button>
+                </div>
+
+                <div class="test-area">
+                  <div class="bench"></div>
+                  <div class="tube-rack"></div>
+                  <div class="test-tube">
+                    <div id="liquid-punggol" class="test-liquid"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel-card side-panel">
+<section class="info-block">
+          <h3>Results table</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Sample</th>
+                <th>Location</th>
+                <th>Drops added</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>Jurong West</td>
+                <td id="green-jurong">0</td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>Punggol</td>
+                <td id="green-punggol">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
